@@ -1,0 +1,3 @@
+-ere instance tb_top_spi_core.spi_top.spi_shift.byte_sel
+-ere instance tb_top_spi_core.spi_top.spi_shift.rst
+-ere instance tb_top_spi_core.spi_top.spi_shift.len[6]

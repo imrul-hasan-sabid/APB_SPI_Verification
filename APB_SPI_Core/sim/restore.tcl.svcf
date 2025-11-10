@@ -1,0 +1,568 @@
+# SimVision Command Script (Tue Sep 19 10:19:35 AM BDT 2023)
+#
+# Version 15.20.s044
+#
+# You can restore this configuration with:
+#
+#      irun -f filelist.f -access +rwc -uvm +UVM_NO_RELNOTES +UVM_TESTNAME=SPI_Mode1_test +UVM_VERBOSITY=UVM_MEDIUM -seed random -s -input restore.tcl
+#
+
+
+#
+# Preferences
+#
+preferences set txe-locate-add-fibers 1
+preferences set signal-type-colors {assertion #FF0000 output #FFA500 group #0099FF inout #00FFFF input #FFFF00 fiber #00EEEE errorsignal #FF0000 unknown #FFFFFF overlay #0099FF internal #00FF00 reference #FFFFFF}
+preferences set txe-navigate-search-locate 0
+preferences set txe-view-hold 0
+preferences set plugin-enable-svdatabrowser-new 1
+preferences set verilog-colors {Su #ff0099 0 {} 1 {} HiZ #ff9900 We #00ffff Pu #9900ff Sm #00ff99 X #ff0000 StrX #ff0000 other #ffff00 Z #ff9900 Me #0000ff La #ff00ff St {}}
+preferences set toolbar-sendToIndago-WaveWindow {
+  usual
+  position -pos 1
+}
+preferences set txe-navigate-waveform-locate 1
+preferences set txe-view-hidden 0
+preferences set toolbar-Standard-Console {
+  usual
+  position -pos 1
+}
+preferences set txe-search-show-linenumbers 1
+preferences set toolbar-Search-Console {
+  usual
+  position -pos 2
+}
+preferences set plugin-enable-groupscope 0
+preferences set key-bindings {Edit>Undo Ctrl+z PageUp PageUp View>Zoom>Next {Alt+Right arrow} View>Zoom>In Alt+i PageDown PageDown Edit>Copy Ctrl+c ScrollDown {Down arrow} Edit>Create>Group Ctrl+g View>Zoom>FullY_widget y Simulation>NextInScope F7 Edit>Select>All Ctrl+a Format>Radix>Decimal Ctrl+Shift+D Edit>Ungroup Ctrl+Shift+G TopOfPage Home Edit>Create>Condition Ctrl+e {command -console SimVision {%w sidebar access designbrowser selectall}} Alt+a ScrollLeft {Left arrow} Edit>SelectAllText Alt+a Edit>TextSearchConsole Alt+s View>Zoom>FullX_widget = Windows>SendTo>Waveform Ctrl+w Simulation>Return Shift+F5 View>CallstackDown {Ctrl+Down arrow} Select>All Ctrl+a Edit>Delete Del Format>Radix>Octal Ctrl+Shift+O Edit>Cut Ctrl+x Simulation>Run F2 Edit>Create>Marker Ctrl+m View>Center Alt+c View>CallstackInWindow Ctrl+k Edit>SelectAll Ctrl+a File>OpenDatabase Ctrl+o Edit>Redo Ctrl+y Format>Radix>Binary Ctrl+Shift+B View>ExpandSequenceTime>AtCursor Alt+x ScrollUp {Up arrow} File>CloseWindow Ctrl+Shift+w ScrollRight {Right arrow} View>Zoom>FullX Alt+= Edit>Create>Bus Ctrl+b Explore>NextEdge Ctrl+\] View>Zoom>Cursor-Baseline Alt+z View>Zoom>OutX Alt+o Edit>GoToLine Ctrl+g View>Zoom>Fit Alt+= View>Zoom>OutX_widget o View>CallstackUp {Ctrl+Up arrow} View>Bookmarks>Add Ctrl+b View>ShowValues Ctrl+s Simulation>Next F6 Edit>Search Ctrl+f Format>Radix>Hexadecimal Ctrl+Shift+H Edit>Create>MarkerAtCursor Ctrl+Shift+M View>Zoom>InX Alt+i View>Zoom>Out Alt+o Edit>TextSearch Ctrl+f View>Zoom>Previous {Alt+Left arrow} Edit>Paste Ctrl+v Format>Signed Ctrl+Shift+S Control>ReinvokeSimulator Ctrl+Shift+R View>CollapseSequenceTime>AtCursor Alt+s View>Zoom>InX_widget i Format>Radix>ASCII Ctrl+Shift+A Simulation>Step F5 Explore>PreviousEdge {Ctrl+[} BottomOfPage End}
+preferences set plugin-enable-interleaveandcompare 0
+preferences set plugin-enable-waveformfrequencyplot 0
+preferences set txe-navigate-waveform-next-child 1
+preferences set toolbar-Windows-WatchList {
+  usual
+  position -pos 2
+}
+preferences set vhdl-colors {H #00ffff L #00ffff 0 {} X #ff0000 - {} 1 {} U #9900ff Z #ff9900 W #ff0000}
+preferences set txe-locate-scroll-x 1
+preferences set txe-locate-scroll-y 1
+preferences set txe-locate-pop-waveform 1
+preferences set whats-new-dont-show-at-startup 1
+
+#
+# Simulator
+#
+database require simulator -hints {
+	simulator "irun -f filelist.f -gui -access +rwc -uvm +UVM_NO_RELNOTES +UVM_TESTNAME=SPI_Mode1_test +UVM_VERBOSITY=UVM_MEDIUM -seed random -s -input restore.tcl"
+}
+#
+# Groups
+#
+catch {group new -name {check_IRQ_assert contributors} -overlay 0}
+catch {group new -name {check_IRQ_deassert contributors} -overlay 0}
+catch {group new -name {check_SS_pad_o_low_ass_high contributors} -overlay 0}
+catch {group new -name {check_SS_pad_o_low_ass_low contributors} -overlay 0}
+catch {group new -name {check_SS_pad_o_low_go_bsy_low contributors} -overlay 0}
+catch {group new -name {check_char_len contributors} -overlay 0}
+catch {group new -name {check_go_busy_high contributors} -overlay 0}
+catch {group new -name {check_go_busy_high contributors (1)} -overlay 0}
+catch {group new -name {check_ASS_stable contributors} -overlay 0}
+catch {group new -name {check_CHAR_LEN_stable contributors} -overlay 0}
+catch {group new -name {check_DIVIDER_stable contributors} -overlay 0}
+catch {group new -name {check_IE_stable contributors} -overlay 0}
+catch {group new -name {check_IRQ_disable contributors} -overlay 0}
+catch {group new -name {check_IRQ_enable contributors} -overlay 0}
+catch {group new -name {check_IRQ_high contributors} -overlay 0}
+catch {group new -name {check_LSB_stable contributors} -overlay 0}
+catch {group new -name {check_SS_pad_o_low_ass_high contributors (1)} -overlay 0}
+catch {group new -name {check_SS_pad_o_low_go_bsy_low contributors (1)} -overlay 0}
+catch {group new -name {check_TxRx_NEG_stable contributors} -overlay 0}
+catch {group new -name {check_char_len contributors (1)} -overlay 0}
+catch {group new -name {check_go_busy_high_stable contributors} -overlay 0}
+catch {group new -name {check_ss_pad_o_low_stable contributors} -overlay 0}
+catch {group new -name {check_TxRx_NEG_stable contributors (1)} -overlay 0}
+catch {group new -name {check_ASS_stable contributors (1)} -overlay 0}
+catch {group new -name {check_CHAR_LEN_stable contributors (1)} -overlay 0}
+catch {group new -name {check_DIVIDER_stable contributors (1)} -overlay 0}
+catch {group new -name {check_IE_stable contributors (1)} -overlay 0}
+catch {group new -name {check_LSB_stable contributors (1)} -overlay 0}
+catch {group new -name assertions -overlay 0}
+catch {group new -name {check_char_len contributors (2)} -overlay 0}
+group using {check_IRQ_assert contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_IRQ_assert contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ie}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.IRQ}]} ]
+group using {check_IRQ_deassert contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_IRQ_deassert contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ie}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.IRQ}]} ]
+group using {check_SS_pad_o_low_ass_high contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_SS_pad_o_low_ass_high contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ass}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.ss_pad_o[7:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_SS_pad_o_low_ass_low contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_SS_pad_o_low_ass_low contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ass}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PREADY}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PENABLE}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PADDR[4:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PWDATA[31:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.ss_pad_o[7:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_SS_pad_o_low_go_bsy_low contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_SS_pad_o_low_go_bsy_low contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ass}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.ss_pad_o[7:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_char_len contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_char_len contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.char_len_count}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.char_len[6:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_go_busy_high contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_go_busy_high contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ] \
+    [subst  {[format {tb_top_spi_core.char_len_count}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.char_len[6:0]}]} ]
+group using {check_go_busy_high contributors (1)}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_go_busy_high contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.char_len_count}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.char_len[6:0]}]} ]
+group using {check_ASS_stable contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_ASS_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ass}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_CHAR_LEN_stable contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_CHAR_LEN_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.char_len[6:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_DIVIDER_stable contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_DIVIDER_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.divider[15:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_IE_stable contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_IE_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ie}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_IRQ_disable contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_IRQ_disable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ie}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.IRQ}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PREADY}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PENABLE}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_IRQ_enable contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_IRQ_enable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ie}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.IRQ}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PREADY}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PENABLE}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_IRQ_high contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_IRQ_high contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.IRQ}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_LSB_stable contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_LSB_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.lsb}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_SS_pad_o_low_ass_high contributors (1)}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_SS_pad_o_low_ass_high contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ass}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.ss_pad_o[7:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_SS_pad_o_low_go_bsy_low contributors (1)}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_SS_pad_o_low_go_bsy_low contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ass}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.ss_pad_o[7:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_TxRx_NEG_stable contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_TxRx_NEG_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.tx_negedge}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.rx_negedge}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_char_len contributors (1)}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_char_len contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.char_len_count}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.char_len[6:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_go_busy_high_stable contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_go_busy_high_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ] \
+    [subst  {[format {tb_top_spi_core.char_len_count}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.char_len[6:0]}]} ]
+group using {check_ss_pad_o_low_stable contributors}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_ss_pad_o_low_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.ss_pad_o[7:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ] \
+    [subst  {[format {tb_top_spi_core.char_len_count}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.char_len[6:0]}]} ]
+group using {check_TxRx_NEG_stable contributors (1)}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_TxRx_NEG_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.tx_negedge}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.rx_negedge}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_ASS_stable contributors (1)}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_ASS_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ass}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_CHAR_LEN_stable contributors (1)}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_CHAR_LEN_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.char_len[6:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_DIVIDER_stable contributors (1)}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_DIVIDER_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.divider[15:0]}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_IE_stable contributors (1)}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_IE_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.ie}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using {check_LSB_stable contributors (1)}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_LSB_stable contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.lsb}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+group using assertions
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.check_IRQ_disable}]} ] \
+    [subst  {[format {tb_top_spi_core.check_IRQ_enable}]} ] \
+    [subst  {[format {tb_top_spi_core.check_IRQ_high}]} ] \
+    [subst  {[format {tb_top_spi_core.check_SS_pad_o_low_ass_high}]} ] \
+    [subst  {[format {tb_top_spi_core.check_SS_pad_o_low_go_bsy_low}]} ] \
+    [subst  {[format {tb_top_spi_core.check_char_len}]} ] \
+    [subst  {[format {tb_top_spi_core.check_ASS_stable}]} ] \
+    [subst  {[format {tb_top_spi_core.check_CHAR_LEN_stable}]} ] \
+    [subst  {[format {tb_top_spi_core.check_DIVIDER_stable}]} ] \
+    [subst  {[format {tb_top_spi_core.check_IE_stable}]} ] \
+    [subst  {[format {tb_top_spi_core.check_LSB_stable}]} ] \
+    [subst  {[format {tb_top_spi_core.check_TxRx_NEG_stable}]} ] \
+    [subst  {[format {tb_top_spi_core.check_go_busy_high_stable}]} ] \
+    [subst  {[format {tb_top_spi_core.check_ss_pad_o_low_stable}]} ]
+group using {check_char_len contributors (2)}
+group set -overlay 0
+group set -comment {simulator::tb_top_spi_core.check_char_len contributors}
+group clear 0 end
+
+group insert \
+    [subst  {[format {tb_top_spi_core.vif.PCLK}]} ] \
+    [subst  {[format {tb_top_spi_core.DUT.go}]} ] \
+    [subst  {[format {tb_top_spi_core.char_len_count}]} ] \
+    [subst  {[format {tb_top_spi_core.char_len}]} ] \
+    [subst  {[format {tb_top_spi_core.vif.PRESETN}]} ]
+
+#
+# Mnemonic Maps
+#
+mmap new -reuse -name {Boolean as Logic} -radix %b -contents {{%c=FALSE -edgepriority 1 -shape low}
+{%c=TRUE -edgepriority 1 -shape high}}
+mmap new -reuse -name {Example Map} -radix %x -contents {{%b=11???? -bgcolor orange -label REG:%x -linecolor yellow -shape bus}
+{%x=1F -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=2C -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=* -label %x -linecolor gray -shape bus}}
+
+#
+# Design Browser windows
+#
+if {[catch {window new WatchList -name "Design Browser 1" -geometry 1916x1000+261+33}] != ""} {
+    window geometry "Design Browser 1" 1916x1000+261+33
+}
+window target "Design Browser 1" on
+browser using {Design Browser 1}
+browser set -scope [subst  {[format {tb_top_spi_core.DUT}]} ]
+browser set \
+    -showassertions 0 \
+    -showfibers 0 \
+    -showinouts 0 \
+    -showinternals 0 \
+    -signalsort name
+browser yview see [subst  {[format {tb_top_spi_core.DUT}]} ]
+browser timecontrol set -lock 0
+
+#
+# Waveform windows
+#
+if {[catch {window new WaveWindow -name "Waveform 1" -geometry 1916x1000+0+25}] != ""} {
+    window geometry "Waveform 1" 1916x1000+0+25
+}
+window target "Waveform 1" on
+waveform using {Waveform 1}
+waveform sidebar visibility partial
+waveform set \
+    -primarycursor TimeA \
+    -signalnames name \
+    -signalwidth 243 \
+    -units ns \
+    -valuewidth 110
+waveform baseline set -time 18,446,744,073,709,551.615ns
+
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.PCLK}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.PRESETN}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.PWRITE}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.PSEL}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.PENABLE}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.PADDR[4:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.PWDATA[31:0]}]}
+	} ]]
+waveform format $id -radix %b
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.PRDATA[31:0]}]}
+	} ]]
+waveform format $id -radix %b
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.PREADY}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.PSLVERR}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.IRQ}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.ass}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.char_len[6:0]}]}
+	} ]]
+waveform format $id -radix %d
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.divider[15:0]}]}
+	} ]]
+waveform format $id -radix %d
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.ss[7:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.go}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.ie}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.lsb}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.tx_negedge}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.rx_negedge}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.rx[127:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.sclk_pad_o}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.ss_pad_o[7:0]}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.miso_pad_i}]}
+	} ]]
+set id [waveform add -signals [subst  {
+	{[format {tb_top_spi_core.DUT.mosi_pad_o}]}
+	} ]]
+
+set groupId0 [waveform add -groups assertions]
+waveform hierarchy collapse $groupId0
+
+
+waveform xview limits 18446744073709551.575ns 18446744073709551.614ns
+
+#
+# Waveform Window Links
+#
+
+#
+# Console windows
+#
+console set -windowname Console
+window geometry Console 1920x1004+0+25
+
+#
+# Layout selection
+#
+

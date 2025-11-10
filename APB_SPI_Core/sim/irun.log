@@ -1,0 +1,1352 @@
+irun(64): 15.20-s086: (c) Copyright 1995-2020 Cadence Design Systems, Inc.
+TOOL:	irun(64)	15.20-s086: Started on Oct 18, 2023 at 09:09:19 +06
+irun
+	-f filelist.f
+		+incdir+../rtl/
+		../rtl/rtl_filelist.sv
+		../tb/test/spi_interface.sv
+		+incdir+../RAL/
+		../RAL/spi_reg_block_mod.sv
+		+incdir+../tb/agent/apb_agent/
+		../tb/agent/apb_agent/apb_agent_pkg.sv
+		+incdir+../tb/agent/spi_agent/
+		../tb/agent/spi_agent/spi_agent_pkg.sv
+		+incdir+../tb/env/
+		../tb/env/environment_pkg.sv
+		+incdir+../tb/seqlib/
+		../tb/seqlib/seqlib_pkg.sv
+		+incdir+../tb/test/
+		../tb/test/test_pkg.sv
+		../tb/tb_top/tb_top_spi_core.sv
+	-gui
+	-access +rwc
+	-uvm
+	+UVM_NO_RELNOTES
+	+UVM_TESTNAME=SPI_combination_test
+	+UVM_VERBOSITY=UVM_LOW
+	-coverage all
+	-covoverwrite
+	-covtest SPI_combination_test
+	-seed random
+
+   User defined plus("+") options:
+	+UVM_NO_RELNOTES
+	+UVM_VERBOSITY=UVM_LOW
+
+Compiling UVM packages (uvm_pkg.sv cdns_uvm_pkg.sv) using uvmhome location /tools/cadence/IUS15.2.082/tools/methodology/UVM/CDNS-1.1d
+file: ../rtl/rtl_filelist.sv
+	module worklib.spi_clgen:sv
+		errors: 0, warnings: 0
+	module worklib.spi_shift:sv
+		errors: 0, warnings: 0
+	module worklib.spi_top:sv
+		errors: 0, warnings: 0
+file: ../tb/test/spi_interface.sv
+	interface worklib.spi_interface:sv
+		errors: 0, warnings: 0
+file: ../RAL/spi_reg_block_mod.sv
+	package worklib.spi_reg_pkg:sv
+		errors: 0, warnings: 0
+file: ../tb/agent/apb_agent/apb_agent_pkg.sv
+	package worklib.apb_agent_pkg:sv
+		errors: 0, warnings: 0
+file: ../tb/agent/spi_agent/spi_agent_pkg.sv
+	package worklib.spi_agent_pkg:sv
+		errors: 0, warnings: 0
+file: ../tb/env/environment_pkg.sv
+                compare_miso_data(item);
+                                |
+ncvlog: *W,FUNTSK (../tb/env//spi_scoreboard.sv,68|32): function called as a task without void'().
+                if(loopback) compare_lbk();
+                                       |
+ncvlog: *W,FUNTSK (../tb/env//spi_scoreboard.sv,70|39): function called as a task without void'().
+                    find_bit_error(.exp_data(miso_exp_data), .cap_data(Rx_cap_data), .sig_name("miso_pad_i"));
+                                 |
+ncvlog: *W,FUNTSK (../tb/env//spi_scoreboard.sv,93|33): function called as a task without void'().
+                    find_bit_error(.exp_data(miso_exp_data), .cap_data(Rx_cap_data), .sig_name("miso_pad_i"));
+                                 |
+ncvlog: *W,FUNTSK (../tb/env//spi_scoreboard.sv,110|33): function called as a task without void'().
+                    find_bit_error(.exp_data(miso_exp_data), .cap_data(Rx_cap_data), .sig_name("miso_pad_i"));
+                                 |
+ncvlog: *W,FUNTSK (../tb/env//spi_scoreboard.sv,129|33): function called as a task without void'().
+                    find_bit_error(.exp_data(miso_exp_data), .cap_data(Rx_cap_data), .sig_name("miso_pad_i"));
+                                 |
+ncvlog: *W,FUNTSK (../tb/env//spi_scoreboard.sv,146|33): function called as a task without void'().
+            find_bit_error(.exp_data(Tx_exp_data), .cap_data(Rx_cap_data), .sig_name("Rx_DATA"));
+                         |
+ncvlog: *W,FUNTSK (../tb/env//spi_scoreboard.sv,164|25): function called as a task without void'().
+        compare_mosi_data(item);
+                        |
+ncvlog: *W,FUNTSK (../tb/env//spi_scoreboard.sv,178|24): function called as a task without void'().
+                    find_bit_error(.exp_data(Tx_exp_data), .cap_data(mosi_cap_data), .sig_name("mosi_pad_o"));
+                                 |
+ncvlog: *W,FUNTSK (../tb/env//spi_scoreboard.sv,194|33): function called as a task without void'().
+                    find_bit_error(.exp_data(Tx_exp_data), .cap_data(mosi_cap_data), .sig_name("mosi_pad_o"));
+                                 |
+ncvlog: *W,FUNTSK (../tb/env//spi_scoreboard.sv,211|33): function called as a task without void'().
+                    find_bit_error(.exp_data(Tx_exp_data), .cap_data(mosi_cap_data), .sig_name("mosi_pad_o"));
+                                 |
+ncvlog: *W,FUNTSK (../tb/env//spi_scoreboard.sv,230|33): function called as a task without void'().
+                    find_bit_error(.exp_data(Tx_exp_data), .cap_data(mosi_cap_data), .sig_name("mosi_pad_o"));
+                                 |
+ncvlog: *W,FUNTSK (../tb/env//spi_scoreboard.sv,247|33): function called as a task without void'().
+	package worklib.environment_pkg:sv
+		errors: 0, warnings: 12
+file: ../tb/seqlib/seqlib_pkg.sv
+        reg_blk.randomize();
+                        |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,86|24): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 86, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+                reg_blk.randomize();
+                                |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,124|32): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 124, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,191|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 191, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,257|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 257, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,323|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 323, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,390|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 390, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,457|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 457, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,521|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 521, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,587|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 587, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,653|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 653, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,720|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 720, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,787|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 787, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+                reg_blk.randomize();
+                                |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,855|32): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 855, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,922|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 922, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+                reg_blk.randomize();
+                                |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,990|32): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 990, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,1058|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 1058, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,1128|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 1128, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,1198|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 1198, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,1270|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 1270, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,1342|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 1342, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,1414|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 1414, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,1486|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 1486, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,1556|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 1556, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,1625|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 1625, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+            reg_blk.randomize();
+                            |
+ncvlog: *W,FUNTSK (../tb/seqlib//SPI_basic_virtual_sequence.sv,1694|28): function called as a task without void'().
+(`include file: ../tb/seqlib//SPI_basic_virtual_sequence.sv line 1694, file: ../tb/seqlib/seqlib_pkg.sv line 8)
+                            reg_blk.CTRL.read(status);
+                                            |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,156|44): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                            reg_blk.CTRL.read(status);
+                                            |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,156|44): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx0.read(status); 
+                                 |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,164|33): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx0.read(status); 
+                                 |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,164|33): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx1.read(status); 
+                                 |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,165|33): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx1.read(status); 
+                                 |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,165|33): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx2.read(status); 
+                                 |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,166|33): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx2.read(status); 
+                                 |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,166|33): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx3.read(status);
+                                 |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,167|33): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx3.read(status);
+                                 |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,167|33): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,223|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,223|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,231|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,231|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,232|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,232|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,233|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,233|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,234|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,234|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,289|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,289|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,297|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,297|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,298|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,298|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,299|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,299|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,300|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,300|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,355|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,355|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,363|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,363|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,364|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,364|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,365|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,365|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,366|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,366|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,423|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,423|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,431|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,431|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,432|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,432|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,433|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,433|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,434|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,434|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,487|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,487|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,495|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,495|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,496|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,496|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,497|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,497|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,498|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,498|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,553|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,553|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,561|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,561|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,562|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,562|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,563|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,563|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,564|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,564|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,619|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,619|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,627|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,627|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,628|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,628|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,629|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,629|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,630|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,630|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,686|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,686|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,694|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,694|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,695|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,695|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,696|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,696|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,697|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,697|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,753|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,753|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,761|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,761|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,762|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,762|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,763|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,763|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,764|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,764|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,820|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,820|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,828|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,828|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,829|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,829|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,830|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,830|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,831|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,831|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                            reg_blk.CTRL.read(status);
+                                            |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,887|44): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                            reg_blk.CTRL.read(status);
+                                            |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,887|44): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx0.read(status); 
+                                 |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,895|33): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx0.read(status); 
+                                 |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,895|33): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx1.read(status); 
+                                 |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,896|33): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx1.read(status); 
+                                 |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,896|33): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx2.read(status); 
+                                 |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,897|33): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx2.read(status); 
+                                 |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,897|33): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx3.read(status);
+                                 |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,898|33): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx3.read(status);
+                                 |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,898|33): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,953|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,953|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,961|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,961|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,962|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,962|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,963|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,963|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,964|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,964|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                            reg_blk.CTRL.read(status);
+                                            |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1023|44): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                            reg_blk.CTRL.read(status);
+                                            |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1023|44): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx0.read(status); 
+                                 |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1031|33): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx0.read(status); 
+                                 |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1031|33): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx1.read(status); 
+                                 |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1032|33): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx1.read(status); 
+                                 |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1032|33): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx2.read(status); 
+                                 |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1033|33): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx2.read(status); 
+                                 |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1033|33): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx3.read(status);
+                                 |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1034|33): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                reg_blk.RxTx3.read(status);
+                                 |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1034|33): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1094|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1094|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1102|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1102|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1103|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1103|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1104|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1104|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1105|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1105|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1164|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1164|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1172|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1172|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1173|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1173|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1174|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1174|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1175|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1175|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1236|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1236|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1244|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1244|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1245|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1245|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1246|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1246|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1247|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1247|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1308|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1308|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1316|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1316|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1317|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1317|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1318|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1318|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1319|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1319|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1380|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1380|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1388|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1388|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1389|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1389|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1390|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1390|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1391|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1391|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1452|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1452|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1460|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1460|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1461|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1461|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1462|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1462|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1463|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1463|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1523|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1523|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1531|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1531|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1532|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1532|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1533|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1533|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1534|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1534|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1591|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1591|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1599|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1599|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1600|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1600|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1601|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1601|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1602|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1602|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1660|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1660|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1668|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1668|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1669|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1669|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1670|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1670|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1671|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1671|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1728|40): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+                        reg_blk.CTRL.read(status);
+                                        |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1728|40): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1736|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx0.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1736|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1737|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx1.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1737|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1738|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx2.read(status); 
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1738|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP1 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1739|29): task or function call does not specify all formal output arguments [10.2.2][10.3(IEEE)].
+            reg_blk.RxTx3.read(status);
+                             |
+ncvlog: *W,FAAOP2 (../tb/seqlib//SPI_basic_virtual_sequence.sv,1739|29): Formal output argument 'value' is absent in the task or function call identified by the previous error message [10.2.2][10.3(IEEE)].
+	package worklib.seqlib_pkg:sv
+		errors: 0, warnings: 265
+file: ../tb/test/test_pkg.sv
+	package worklib.test_pkg:sv
+		errors: 0, warnings: 0
+file: ../tb/tb_top/tb_top_spi_core.sv
+	module worklib.tb_top_spi_core:sv
+		errors: 0, warnings: 0
+ncvlog: *W,SPDUSD: Include directory ../RAL/ given but not used.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 1
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		uvm_pkg
+		cdns_uvmapi
+		cdns_assert2uvm_pkg
+		cdns_uvm_pkg
+		spi_reg_pkg
+		apb_agent_pkg
+		spi_agent_pkg
+		environment_pkg
+		seqlib_pkg
+		test_pkg
+		$unit_0x511208e9
+		tb_top_spi_core
+ncelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+ncelab: *W,DSEMEL: This SystemVerilog design will be simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+
+	Extracting FSMs for coverage:
+		worklib.spi_clgen
+		worklib.spi_shift
+		worklib.spi_top
+		worklib.tb_top_spi_core
+	Total FSMs extracted = 0
+	Building instance overlay tables: ...............
+      `SPI_RX_3:    wb_dat = {{128-`SPI_MAX_CHAR{1'b0}}, rx[`SPI_MAX_CHAR-1:96]};
+                                  |
+ncelab: *W,ZROMCW (../rtl/spi_top.sv,125|34): Zero multiple concatenation multiplier, treated as zero width by enclosing concatenation.
+..... Done
+	Enabling instrumentation for coverage types: block expression FSM toggle functional
+ncelab: *W,COVDCL: By default expression coverage is scored only for Verilog logical operators (|| and &&) and VHDL logical operators (OR, AND, NOR, and NAND), and is scored only in condition expressions. To score coverage for other operators and for expressions in other statements, use the "set_expr_coverable_operators" and "set_expr_coverable_statements" coverage configuration file commands with suitable options at elaboration.
+	Generating native compiled code:
+		worklib.apb_agent_pkg:sv <0x28fd5841>
+			streams:   0, words:     0
+		worklib.cdns_assert2uvm_pkg:sv <0x7609f27a>
+			streams:   3, words:  2639
+		worklib.cdns_uvm_pkg:sv <0x011e2a91>
+			streams:   9, words:  6436
+		worklib.cdns_uvm_pkg:sv <0x1749668a>
+			streams:  10, words:  9567
+		worklib.cdns_uvm_pkg:sv <0x2745a115>
+			streams: 136, words: 297517
+		worklib.cdns_uvm_pkg:sv <0x71e97357>
+			streams:  28, words: 46637
+		worklib.cdns_uvmapi:svp <0x5bd61788>
+			streams:  27, words: 38295
+		worklib.environment_pkg:sv <0x1ba43401>
+			streams:   0, words:     0
+		worklib.environment_pkg:sv <0x400950a5>
+			streams:  48, words: 195710
+		worklib.seqlib_pkg:sv <0x67d673f4>
+			streams:  29, words: 45532
+		worklib.seqlib_pkg:sv <0x68db3ffa>
+			streams:   0, words:     0
+		worklib.spi_agent_pkg:sv <0x3773b4fe>
+			streams:   0, words:     0
+		worklib.spi_clgen:sv <0x740691f1>
+			streams:   8, words:  5885
+		worklib.spi_reg_pkg:sv <0x28f9ccd1>
+			streams:   0, words:     0
+		worklib.spi_shift:sv <0x63cc2763>
+			streams:  28, words: 26146
+		worklib.spi_top:sv <0x438d12d2>
+			streams:  24, words: 17131
+		worklib.tb_top_spi_core:sv <0x5061fb94>
+			streams: 191, words: 218238
+		worklib.test_pkg:sv <0x12718564>
+			streams:   0, words:     0
+		worklib.test_pkg:sv <0x3d03dcd4>
+			streams:  51, words: 147104
+		worklib.uvm_pkg:sv <0x006cdd35>
+			streams:   7, words:  2385
+		worklib.uvm_pkg:sv <0x00a44902>
+			streams:  25, words: 33254
+		worklib.uvm_pkg:sv <0x032ee6e0>
+			streams:  25, words: 29884
+		worklib.uvm_pkg:sv <0x06f719da>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x080392f1>
+			streams:  28, words: 61032
+		worklib.uvm_pkg:sv <0x081c6508>
+			streams:  27, words: 46271
+		worklib.uvm_pkg:sv <0x090052a0>
+			streams:  24, words: 27713
+		worklib.uvm_pkg:sv <0x0b9a6452>
+			streams: 129, words: 225026
+		worklib.uvm_pkg:sv <0x0c6bdb5d>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x0cd962fd>
+			streams:  27, words: 55779
+		worklib.uvm_pkg:sv <0x0e96300f>
+			streams:  25, words: 58991
+		worklib.uvm_pkg:sv <0x0eca1d25>
+			streams:  28, words: 58401
+		worklib.uvm_pkg:sv <0x10a165e4>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x11430978>
+			streams:  28, words: 62342
+		worklib.uvm_pkg:sv <0x11a10284>
+			streams:  25, words: 34067
+		worklib.uvm_pkg:sv <0x13125a23>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x13ae7de0>
+			streams: 4718, words: 10640491
+		worklib.uvm_pkg:sv <0x13d90b5a>
+			streams:  16, words: 26899
+		worklib.uvm_pkg:sv <0x1721396a>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x1a9bdcc1>
+			streams:  28, words: 58572
+		worklib.uvm_pkg:sv <0x1b6cba83>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x1bc85b60>
+			streams:  93, words: 185682
+		worklib.uvm_pkg:sv <0x1c300981>
+			streams:   8, words:  9053
+		worklib.uvm_pkg:sv <0x1c4553ca>
+			streams: 219, words: 332703
+		worklib.uvm_pkg:sv <0x1da15c68>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x1e245687>
+			streams:  27, words: 43114
+		worklib.uvm_pkg:sv <0x1eb24a2f>
+			streams:  17, words: 18882
+		worklib.uvm_pkg:sv <0x1f57b412>
+			streams:  71, words: 153928
+		worklib.uvm_pkg:sv <0x1fe193de>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x2016df5a>
+			streams:  28, words: 60048
+		worklib.uvm_pkg:sv <0x20383514>
+			streams:  26, words: 42905
+		worklib.uvm_pkg:sv <0x21216819>
+			streams:  55, words: 79216
+		worklib.uvm_pkg:sv <0x237c46e8>
+			streams: 219, words: 332703
+		worklib.uvm_pkg:sv <0x23934547>
+			streams:  28, words: 58401
+		worklib.uvm_pkg:sv <0x23e8005f>
+			streams:  28, words: 58920
+		worklib.uvm_pkg:sv <0x2453c277>
+			streams:  23, words: 31599
+		worklib.uvm_pkg:sv <0x249bebeb>
+			streams:  25, words: 35916
+		worklib.uvm_pkg:sv <0x24b493b9>
+			streams: 129, words: 225026
+		worklib.uvm_pkg:sv <0x251eb5e3>
+			streams:  28, words: 58572
+		worklib.uvm_pkg:sv <0x2521f8e1>
+			streams:   9, words:  5977
+		worklib.uvm_pkg:sv <0x25545fe4>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x2b2d7a91>
+			streams:  28, words: 58579
+		worklib.uvm_pkg:sv <0x2b6e3c3d>
+			streams:  28, words: 58569
+		worklib.uvm_pkg:sv <0x2c3ed522>
+			streams:  25, words: 29884
+		worklib.uvm_pkg:sv <0x2d4f9291>
+			streams: 193, words: 399781
+		worklib.uvm_pkg:sv <0x2d75526e>
+			streams:  28, words: 60845
+		worklib.uvm_pkg:sv <0x2fefd1ce>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x309dc105>
+			streams:  50, words: 99865
+		worklib.uvm_pkg:sv <0x31a0d92f>
+			streams:   7, words:  7967
+		worklib.uvm_pkg:sv <0x326e8818>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x347c26bd>
+			streams:  25, words: 31827
+		worklib.uvm_pkg:sv <0x36da07a8>
+			streams:  25, words: 35916
+		worklib.uvm_pkg:sv <0x3819c157>
+			streams:  29, words: 121899
+		worklib.uvm_pkg:sv <0x388c71e5>
+			streams:  25, words: 45380
+		worklib.uvm_pkg:sv <0x3b321d55>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x3b696092>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x3c9e81d3>
+			streams:  28, words: 36794
+		worklib.uvm_pkg:sv <0x3d49672f>
+			streams:  28, words: 62426
+		worklib.uvm_pkg:sv <0x3f96c148>
+			streams:  26, words: 35219
+		worklib.uvm_pkg:sv <0x425b6abf>
+			streams:  25, words: 71098
+		worklib.uvm_pkg:sv <0x432cb0ce>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x465552ec>
+			streams:  25, words: 61479
+		worklib.uvm_pkg:sv <0x46a8d05e>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x47b17e1d>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x48619652>
+			streams:   8, words:  8608
+		worklib.uvm_pkg:sv <0x48ef1115>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x491265f9>
+			streams:  24, words: 44361
+		worklib.uvm_pkg:sv <0x4a1b40a5>
+			streams:   7, words:  3230
+		worklib.uvm_pkg:sv <0x4a4e56ae>
+			streams:  27, words: 45373
+		worklib.uvm_pkg:sv <0x4b619584>
+			streams:   7, words:  1863
+		worklib.uvm_pkg:sv <0x4e8df7fd>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x50bcb609>
+			streams:  25, words: 52263
+		worklib.uvm_pkg:sv <0x50f69a5c>
+			streams:  25, words: 37198
+		worklib.uvm_pkg:sv <0x512a30f4>
+			streams:  25, words: 63122
+		worklib.uvm_pkg:sv <0x5304b850>
+			streams:  28, words: 56527
+		worklib.uvm_pkg:sv <0x54219159>
+			streams:  26, words: 58656
+		worklib.uvm_pkg:sv <0x55ba8d21>
+			streams:  27, words: 34211
+		worklib.uvm_pkg:sv <0x572a17d9>
+			streams:  27, words: 48536
+		worklib.uvm_pkg:sv <0x5bd823f5>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x5c0ca3a6>
+			streams:  25, words: 62303
+		worklib.uvm_pkg:sv <0x607910ec>
+			streams:  28, words: 61639
+		worklib.uvm_pkg:sv <0x61644857>
+			streams:  28, words: 61822
+		worklib.uvm_pkg:sv <0x6214abb1>
+			streams:  93, words: 184389
+		worklib.uvm_pkg:sv <0x62ad47cc>
+			streams:  25, words: 69451
+		worklib.uvm_pkg:sv <0x62cec362>
+			streams:  25, words: 31823
+		worklib.uvm_pkg:sv <0x64ac75ea>
+			streams:  28, words: 58823
+		worklib.uvm_pkg:sv <0x6514a7fd>
+			streams:  24, words: 27713
+		worklib.uvm_pkg:sv <0x655a9a61>
+			streams:  29, words: 78438
+		worklib.uvm_pkg:sv <0x6653e410>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x66bdf35a>
+			streams:   7, words:  3230
+		worklib.uvm_pkg:sv <0x683c1180>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x69a1591c>
+			streams:  28, words: 62426
+		worklib.uvm_pkg:sv <0x6bff806d>
+			streams:  28, words: 96497
+		worklib.uvm_pkg:sv <0x6c498211>
+			streams:  28, words: 58572
+		worklib.uvm_pkg:sv <0x6d77e660>
+			streams:  25, words: 29884
+		worklib.uvm_pkg:sv <0x6e6c37e7>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x6f2005e2>
+			streams:   7, words:  3230
+		worklib.uvm_pkg:sv <0x6f753a5b>
+			streams:  26, words: 40358
+		worklib.uvm_pkg:sv <0x6fd441fa>
+			streams:  28, words: 62158
+		worklib.uvm_pkg:sv <0x7084e320>
+			streams:  28, words: 58579
+		worklib.uvm_pkg:sv <0x733791c2>
+			streams:  25, words: 34067
+		worklib.uvm_pkg:sv <0x73d2da7b>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x742d291e>
+			streams:   7, words:  1863
+		worklib.uvm_pkg:sv <0x746cfaf6>
+			streams:  25, words: 29884
+		worklib.uvm_pkg:sv <0x7518a001>
+			streams:  47, words: 81659
+		worklib.uvm_pkg:sv <0x7570bd67>
+			streams:  28, words: 57799
+		worklib.uvm_pkg:sv <0x7633127a>
+			streams:  25, words: 39163
+		worklib.uvm_pkg:sv <0x7639fa65>
+			streams:  25, words: 39130
+		worklib.uvm_pkg:sv <0x765ab477>
+			streams:  28, words: 59694
+		worklib.uvm_pkg:sv <0x76770b52>
+			streams:   9, words:  3363
+		worklib.uvm_pkg:sv <0x7687dfc1>
+			streams:  25, words: 67033
+		worklib.uvm_pkg:sv <0x76e9d81b>
+			streams:  28, words: 60683
+		worklib.uvm_pkg:sv <0x79594e1c>
+			streams:  25, words: 64671
+		worklib.uvm_pkg:sv <0x7acc3aa4>
+			streams:  25, words: 48026
+		worklib.uvm_pkg:sv <0x7dc050c4>
+			streams:  22, words: 68993
+		worklib.uvm_pkg:sv <0x7ef8f8aa>
+			streams:  28, words: 58579
+		worklib.uvm_pkg:sv <0x7f37858c>
+			streams:  24, words: 27285
+int char_len_count;
+                 |
+ncelab: *W,COVUTA (../tb/tb_top/tb_top_spi_core.sv,43|17): Toggle coverage is not supported for SystemVerilog integer, real, string, dynamic array, sparse memory, and array of enum. It is also not supported for VHDL multi-dimensional array and array of record. There may also be other such objects in the design.
+	Building instance specific data structures.
+ncelab: *W,CGPIDF: Covergroup "per_instance" option , by default, is set as 0.
+ncelab: *N,COVCGN: Coverage configuration file command "set_covergroup -new_instance_reporting" can be specified to improve the scoping and naming of covergroup instances. It may be noted that subsequent merging of a coverage database saved with this command and a coverage database saved without this command is not allowed.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                       Instances  Unique
+		Modules:                       4       4
+		Interfaces:                    1       1
+		Verilog packages:             10      10
+		Registers:                 18732   11868
+		Scalar wires:                 40       -
+		Vectored wires:               13       -
+		Named events:                  4      13
+		Always blocks:                92      92
+		Initial blocks:              553     256
+		Parallel blocks:              52      53
+		Cont. assignments:             9      25
+		Pseudo assignments:           19      19
+		Assertions:                   30      30
+		Covergroup Instances:          0       9
+		Compilation units:             1       1
+		SV Class declarations:       279     391
+		SV Class specializations:    578     578
+		Simulation timescale:        1ps
+	Writing initial simulation snapshot: worklib.tb_top_spi_core:sv
+SVSEED set randomly from command line: -1372329277
+ncsim: *W,DSEM2009: This SystemVerilog design is simulated as per IEEE 1800-2009 SystemVerilog simulation semantics. Use -disable_sem2009 option for turning off SV 2009 simulation semantics.
+
+-------------------------------------
+Relinquished control to SimVision...
+ncsim> 
+ncsim> source /tools/cadence/IUS15.2.082/tools/inca/files/ncsimrc
+ncsim> source /tools/cadence/IUS15.2.082/tools/methodology/UVM/CDNS-1.1d/additions/sv/files/tcl/uvm_sim.tcl
+ncsim> run
+----------------------------------------------------------------
+CDNS-UVM-1.1d (15.20-s086)
+(C) 2007-2013 Mentor Graphics Corporation
+(C) 2007-2013 Cadence Design Systems, Inc.
+(C) 2006-2013 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+----------------------------------------------------------------
+UVM_INFO @ 0: reporter [RNTST] Running test SPI_combination_test...
+include_coverage not located
+  did you mean env_config?
+include_coverage not located
+  did you mean env_config?
+include_coverage not located
+  did you mean env_config?
+include_coverage not located
+  did you mean env_config?
+include_coverage not located
+  did you mean env_config?
+include_coverage not located
+  did you mean env_config?
+include_coverage not located
+  did you mean env_config?
+stop -create -name Randomize -randomize
+Created stop Randomize
+
+Simulation interrupted at 1092690 NS + 1
+ncsim> database -open waves -into waves.shm -default
+Created default SHM database waves
+ncsim> probe -create -shm tb_top_spi_core.DUT.PCLK tb_top_spi_core.DUT.PRESETN tb_top_spi_core.DUT.PWRITE tb_top_spi_core.DUT.PSEL tb_top_spi_core.DUT.PENABLE tb_top_spi_core.DUT.PADDR tb_top_spi_core.DUT.PWDATA tb_top_spi_core.DUT.PRDATA tb_top_spi_core.DUT.PREADY tb_top_spi_core.DUT.PSLVERR tb_top_spi_core.DUT.IRQ tb_top_spi_core.DUT.ass tb_top_spi_core.DUT.char_len tb_top_spi_core.DUT.divider tb_top_spi_core.DUT.ss tb_top_spi_core.DUT.go tb_top_spi_core.DUT.ie tb_top_spi_core.DUT.lsb tb_top_spi_core.DUT.tx_negedge tb_top_spi_core.DUT.rx_negedge tb_top_spi_core.DUT.rx tb_top_spi_core.DUT.sclk_pad_o tb_top_spi_core.DUT.ss_pad_o tb_top_spi_core.DUT.miso_pad_i tb_top_spi_core.DUT.mosi_pad_o tb_top_spi_core.check_IRQ_disable tb_top_spi_core.check_IRQ_enable tb_top_spi_core.check_IRQ_high tb_top_spi_core.check_SS_pad_o_low_ass_high tb_top_spi_core.check_SS_pad_o_low_go_bsy_low tb_top_spi_core.check_char_len tb_top_spi_core.check_ASS_stable tb_top_spi_core.check_CHAR_LEN_stable tb_top_spi_core.check_DIVIDER_stable tb_top_spi_core.check_IE_stable tb_top_spi_core.check_LSB_stable tb_top_spi_core.check_TxRx_NEG_stable tb_top_spi_core.check_go_busy_high_stable
+Created probe 1
+ncsim> run
+UVM_INFO /tools/cadence/IUS15.2.082/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_objection.svh(1268) @ 136789060000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../tb/env//spi_scoreboard.sv(295) @ 136789060000: uvm_test_top.env.scb [spi_scoreboard] --------------------------------------
+UVM_INFO ../tb/env//spi_scoreboard.sv(296) @ 136789060000: uvm_test_top.env.scb [spi_scoreboard] ----             PASSED           ----
+UVM_INFO ../tb/env//spi_scoreboard.sv(297) @ 136789060000: uvm_test_top.env.scb [spi_scoreboard] --------------------------------------
+UVM_INFO ../tb/env//spi_scoreboard.sv(304) @ 136789060000: uvm_test_top.env.scb [spi_scoreboard] Total Test        = 4096
+UVM_INFO ../tb/env//spi_scoreboard.sv(305) @ 136789060000: uvm_test_top.env.scb [spi_scoreboard] Total Test Passed = 4096
+UVM_INFO ../tb/env//spi_scoreboard.sv(306) @ 136789060000: uvm_test_top.env.scb [spi_scoreboard] Total Test Failed = 0
+
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    8
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[spi_scoreboard]     6
+Simulation complete via $finish(1) at time 136789060 NS + 50
+/tools/cadence/IUS15.2.082/tools/methodology/UVM/CDNS-1.1d/sv/src/base/uvm_root.svh:457     $finish;
+ncsim> ^C
+ncsim> exit
+ncsim: *N,COVCGN: Coverage configuration file command "set_covergroup -new_instance_reporting" can be specified to improve the scoping and naming of covergroup instances. It may be noted that subsequent merging of a coverage database saved with this command and a coverage database saved without this command is not allowed.
+ncsim: *W,CGDEFN: Default name "worklib.uvm_pkg::.apb_bus_cov" will be generated for covergroup instance "apb_bus_cov" as the name of the covergroup instance is not specified explicitly: ../tb/agent/apb_agent/apb_coverage.sv, 29.
+ncsim: *W,CGDEFN: Default name "worklib.uvm_pkg::.TxRx0_cov" will be generated for covergroup instance "TxRx0_cov" as the name of the covergroup instance is not specified explicitly: ../tb/agent/apb_agent/apb_coverage.sv, 77.
+ncsim: *W,CGDEFN: Default name "worklib.uvm_pkg::.TxRx1_cov" will be generated for covergroup instance "TxRx1_cov" as the name of the covergroup instance is not specified explicitly: ../tb/agent/apb_agent/apb_coverage.sv, 92.
+ncsim: *W,CGDEFN: Default name "worklib.uvm_pkg::.TxRx2_cov" will be generated for covergroup instance "TxRx2_cov" as the name of the covergroup instance is not specified explicitly: ../tb/agent/apb_agent/apb_coverage.sv, 107.
+ncsim: *W,CGDEFN: Default name "worklib.uvm_pkg::.TxRx3_cov" will be generated for covergroup instance "TxRx3_cov" as the name of the covergroup instance is not specified explicitly: ../tb/agent/apb_agent/apb_coverage.sv, 122.
+ncsim: *W,CGDEFN: Default name "worklib.uvm_pkg::.CTRL_cov" will be generated for covergroup instance "CTRL_cov" as the name of the covergroup instance is not specified explicitly: ../tb/agent/apb_agent/apb_coverage.sv, 137.
+ncsim: *W,CGDEFN: Default name "worklib.uvm_pkg::.DIVIDER_cov" will be generated for covergroup instance "DIVIDER_cov" as the name of the covergroup instance is not specified explicitly: ../tb/agent/apb_agent/apb_coverage.sv, 187.
+ncsim: *W,CGDEFN: Default name "worklib.uvm_pkg::.SS_cov" will be generated for covergroup instance "SS_cov" as the name of the covergroup instance is not specified explicitly: ../tb/agent/apb_agent/apb_coverage.sv, 202.
+ncsim: *W,CGDEFN: Default name "worklib.uvm_pkg::.config_combination_cov" will be generated for covergroup instance "config_combination_cov" as the name of the covergroup instance is not specified explicitly: ../tb/agent/apb_agent/apb_coverage.sv, 224.
+
+coverage setup:
+  workdir  :  ./cov_work
+  dutinst  :  tb_top_spi_core(tb_top_spi_core)
+  scope    :  scope
+  testname :  SPI_combination_test
+
+coverage files:
+  model(design data) :  ./cov_work/scope/icc_4f9ab3ce_56757e92.ucm (reused)
+  data               :  ./cov_work/scope/SPI_combination_test/icc_4f9ab3ce_56757e92.ucd
+TOOL:	irun(64)	15.20-s086: Exiting on Oct 18, 2023 at 10:22:37 +06  (total: 01:13:18)

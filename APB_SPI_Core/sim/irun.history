@@ -1,0 +1,1 @@
+s1(08Nov2023:13:04:36):  irun -f filelist.f -gui -access +rwc -uvm +UVM_NO_RELNOTES +UVM_TESTNAME=SPI_combination_test +UVM_VERBOSITY=UVM_LOW -coverage all -covoverwrite -covtest SPI_combination_test -covfile set_toggle_excludefile -nolog -bitexclude exfile -seed random 

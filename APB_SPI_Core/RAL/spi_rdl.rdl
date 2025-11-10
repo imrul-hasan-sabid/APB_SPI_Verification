@@ -1,0 +1,46 @@
+ 
+ addrmad spi_register_map{
+    littleendian;
+    lsb0;
+
+    reg{
+      field {hw=rw; sw=rw; reset=32'h0} RxTx[31:0];
+    } RxTx0;
+    
+    reg{
+      field {hw=rw; sw=rw; reset=32'h0} RxTx[31:0];
+    } RxTx1;
+
+    reg{
+      field {hw=rw; sw=rw; reset=32'h0} RxTx[31:0];
+    } RxTx2;
+
+    reg{
+      field {hw=rw; sw=rw; reset=32'h0} RxTx[31:0];
+    } RxTx3;
+
+    reg{
+      field {hw=rw; sw=rw; reset=7'h0} CHAR_LEN[6:0];
+      field {hw=w;  sw=r;  reset=1'h0} Reserved0;
+      field {hw=rw; sw=rw; reset=1'h0} GO_BSY;
+      field {hw=rw; sw=rw; reset=1'h0} Rx_NEG;
+      field {hw=rw; sw=rw; reset=1'h0} Tx_NEG;
+      field {hw=rw; sw=rw; reset=1'h0} LSB;
+      field {hw=rw; sw=rw; reset=1'h0} IE;
+      field {hw=rw; sw=rw; reset=1'h0} ASS;
+      field {hw=w;  sw=r;  reset=18'h0} Reserved1[31:14];
+    } CTRL; 
+
+    reg{
+      field {hw=rw; sw=rw; reset=16'hffff} DIVIDER[15:0];
+      field {hw=w;  sw=r;  reset=16'h0}    Reserved[31:16];
+    } DIVIDER;  
+
+    reg{
+      field {hw=rw; sw=rw; reset=8'h0}  SS[7:0];
+      field {hw=w;  sw=r;  reset=24'h0} Reserved[31:8];
+    } SS;  
+
+ };
+ 
+
